@@ -1059,3 +1059,10 @@
   .wgt-mito-tour-actions { flex-direction: row; }
   .wgt-mito-tour-btn { flex: 1; text-align: center; }
 }
+
+/* Interpretive visualizations on hold pending review.
+   Set SHOW_VIZ = true in mitochondria.js to render them again. */
+.wgt-mito-noviz .wgt-mito-viz-card,
+.wgt-mito-noviz .wgt-mito-diag,
+.wgt-mito-noviz .wgt-mito-tour,
+.wgt-mito-noviz [data-wgt="tourBtn"] { display: none !important; }

@@ -241,6 +241,13 @@
     var listeners = [];
     var syncing = false;
 
+    // Interpretive visualizations (spiral, biomarker radar, phase trajectory,
+    // network coherence, diagnostic cards, fission/fusion, simulate, tour) are
+    // on hold pending January's review. The deterministic calculator, live
+    // derivation, reproducibility check, heartbeat, and assay input stay live.
+    // Flip this to true to restore the full visualization layer.
+    var SHOW_VIZ = false;
+
     function on(el, ev, fn) {
       if (!el) return;
       el.addEventListener(ev, fn);
@@ -271,7 +278,7 @@
     }).join('');
 
     root.innerHTML =
-      '<div class="wgt wgt-mito">' +
+      '<div class="wgt wgt-mito' + (SHOW_VIZ ? '' : ' wgt-mito-noviz') + '">' +
         '<div class="wgt-stage wgt-stage-mito">' +
           '<div class="wgt-work">' +
             '<header class="wgt-mito-head">' +
@@ -1272,7 +1279,7 @@
       updateAssay(r);
       highlightParity(r.psiMmV);
 
-      drawViz(r);
+      if (SHOW_VIZ) drawViz(r);
 
       PRESETS.forEach(function (p) {
         var btn = q('preset-' + p.psi);
@@ -1391,7 +1398,7 @@
       if (resizeRaf) return;
       resizeRaf = window.requestAnimationFrame(function () {
         resizeRaf = 0;
-        if (!lastR) return;
+        if (!lastR || !SHOW_VIZ) return;
         drawRadar(lastR);
         drawTraj();
         drawNetwork(lastR);
